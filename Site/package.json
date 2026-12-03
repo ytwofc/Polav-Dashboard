@@ -1,0 +1,23 @@
+{
+  "name": "polav-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site e Dashboard do Polav (React + API serverless na Vercel)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node tests/server.test.mjs && node ../shared/tests/core.test.mjs",
+    "sync:core": "node scripts/sync-core.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": { "node": ">=20" }
+}

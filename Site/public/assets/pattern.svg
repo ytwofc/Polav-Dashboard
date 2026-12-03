@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" fill="none" stroke="#06326e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- diamante -->
+  <path d="M40 60l16-18h28l16 18-30 36z M40 60h60 M56 42l14 18 14-18 M70 60l0 36"/>
+  <!-- coração pixel -->
+  <path d="M170 50h14v-8h14v8h14v14h-8v14h-8v8h-14v-8h-8v-14h-4z" transform="translate(40 8)"/>
+  <!-- picareta -->
+  <path d="M300 40q40-6 60 18M330 52l-34 60M296 112l12 6" />
+  <!-- creeper -->
+  <rect x="30" y="170" width="64" height="64" rx="4"/><rect x="42" y="184" width="12" height="12"/><rect x="70" y="184" width="12" height="12"/><path d="M56 206h14v10h8v12h-8v-6h-14v6h-8v-12h8z"/>
+  <!-- espada -->
+  <path d="M200 190l60 60M250 250l12 12M236 262l26-26M262 262l10 10" />
+  <!-- floco de neve -->
+  <path d="M350 180v70M320 195l60 40M380 195l-60 40M340 188l10 8 10-8M340 242l10-8 10 8" />
+  <!-- estrela -->
+  <path d="M70 330l8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2z"/>
+  <!-- urso -->
+  <circle cx="190" cy="350" r="34"/><circle cx="162" cy="320" r="10"/><circle cx="218" cy="320" r="10"/><circle cx="178" cy="346" r="3"/><circle cx="202" cy="346" r="3"/><path d="M182 362q8 8 16 0"/>
+  <!-- tocha -->
+  <path d="M340 320l8 8-30 60-12-4z M348 320c6-14 14-12 12-26-10 6-18 12-12 26z"/>
+  <!-- bloco -->
+  <path d="M390 330l22 10v26l-22 10-22-10v-26z M368 340l22 10 22-10 M390 350v26"/>
+</svg>
