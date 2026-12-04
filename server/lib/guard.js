@@ -59,7 +59,12 @@ export async function requireGuild(ctx, guildId, { need = "staff" } = {}) {
   if (!/^\d{17,20}$/.test(String(guildId))) throw bad("ID de servidor inválido.");
   await requireSession(ctx);
 
-  const guilds = await userGuilds(ctx);
+  let guilds;
+  try { guilds = await userGuilds(ctx); }
+  catch (e) {
+    if (e.status === 401) { ctx.cookies.push(clearSessionCookie()); throw unauthorized("Sua sessão do Discord expirou. Entre novamente."); }
+    throw e;
+  }
   const g = guilds.find((x) => x.id === guildId);
   if (!g) throw forbidden("Você não está neste servidor.");
 
