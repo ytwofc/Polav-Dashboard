@@ -12,10 +12,7 @@ import { registryRoute } from "./routes/registry.js";
 /* Roteador único da API (uma função serverless só: api/[...path].js). */
 const ROTAS = [...authRoutes, ...publicRoutes, ...registryRoute, ...guildRoutes, ...configRoutes, ...messageRoutes, ...jobRoutes, ...productRoutes]
   .map(([metodo, padrao, fn]) => ({ metodo, fn, partes: padrao.split("/").filter(Boolean) }));
-console.log("[ROTAS REGISTRADAS]", ROTAS.map(r => ({
-  metodo: r.metodo,
-  caminho: r.partes.join("/")
-})));
+
 function casar(metodo, caminho) {
   const seg = caminho.split("/").filter(Boolean);
   let outroMetodo = false;
@@ -40,7 +37,13 @@ async function lerCorpo(req) {
 
 export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
-  const caminho = url.pathname.replace(/^\/api/, "") || "/";
+  let caminho = url.pathname.replace(/^\/api/, "") || "/";
+  // Na Vercel o vercel.json reescreve /api/* para /api/index?__p=<rota>; a rota real vem em __p
+  const reescrita = url.searchParams.get("__p");
+  if (reescrita !== null) {
+    caminho = "/" + reescrita.replace(/^\/+/, "");
+    url.searchParams.delete("__p");
+  }
   const ctx = {
     req, res, params: {}, query: Object.fromEntries(url.searchParams), body: undefined, cookies: [], session: null, user: null,
     ip: String(req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "").split(",")[0].trim(),
