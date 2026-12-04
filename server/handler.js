@@ -12,7 +12,10 @@ import { registryRoute } from "./routes/registry.js";
 /* Roteador único da API (uma função serverless só: api/[...path].js). */
 const ROTAS = [...authRoutes, ...publicRoutes, ...registryRoute, ...guildRoutes, ...configRoutes, ...messageRoutes, ...jobRoutes, ...productRoutes]
   .map(([metodo, padrao, fn]) => ({ metodo, fn, partes: padrao.split("/").filter(Boolean) }));
-
+console.log("[ROTAS REGISTRADAS]", ROTAS.map(r => ({
+  metodo: r.metodo,
+  caminho: r.partes.join("/")
+})));
 function casar(metodo, caminho) {
   const seg = caminho.split("/").filter(Boolean);
   let outroMetodo = false;
