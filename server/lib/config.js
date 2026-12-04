@@ -1,5 +1,6 @@
 // Configuração lida das variáveis de ambiente (nunca vai para o navegador).
-const get = (k, d = "") => process.env[k] ?? d;
+// remove espaços e aspas que costumam vir junto ao colar valores no painel da Vercel
+const get = (k, d = "") => String(process.env[k] ?? d).trim().replace(/^["']+|["']+$/g, "").trim();
 
 export const PERMS = { ADMINISTRATOR: 0x8n, MANAGE_GUILD: 0x20n, MANAGE_CHANNELS: 0x10n, MANAGE_ROLES: 0x10000000n };
 
@@ -10,7 +11,7 @@ export function cfg() {
     secure: baseUrl.startsWith("https://"),
     clientId: get("DISCORD_CLIENT_ID"),
     clientSecret: get("DISCORD_CLIENT_SECRET"),
-    botToken: get("DISCORD_BOT_TOKEN"),
+    botToken: get("DISCORD_BOT_TOKEN").replace(/^Bot\s+/i, ""),
     redirectUri: get("DISCORD_REDIRECT_URI", `${baseUrl}/api/auth/callback`),
     sessionSecret: get("SESSION_SECRET"),
     mongoUri: get("MONGO_URI"),
