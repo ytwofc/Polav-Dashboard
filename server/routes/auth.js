@@ -15,7 +15,12 @@ export const authRoutes = [
     ctx.cookies.push(stateCookie({ state, next: nextSeguro(ctx.query.next) }));
     return ctx.redirect(discord.authorizeUrl(state));
   }],
-
+["GET", "/auth/teste", async (ctx) => {
+  return ctx.json(200, {
+    ok: true,
+    rota: "authRoutes funcionando"
+  });
+}],
   ["GET", "/auth/callback", async (ctx) => {
     rateLimitIp(ctx.ip);
     const salvo = readState(ctx.req);
