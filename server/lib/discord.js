@@ -36,6 +36,11 @@ async function req(caminho, { method = "GET", auth, body, form, tentativa = 0 } 
   if (res.status === 204) return null;
   const dados = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401 && String(auth ?? "").startsWith("Bot ")) {
+      const e = new HttpError(502, "O Discord recusou o DISCORD_BOT_TOKEN configurado na Vercel (token inválido, resetado ou de outro bot). Gere/copie o token na aba “Bot” do Developer Portal, atualize a variável e faça um novo deploy. Abra /api/health para diagnosticar.");
+      e.discordCode = "BOT_TOKEN_INVALID";
+      throw e;
+    }
     const e = new HttpError(res.status === 401 || res.status === 403 || res.status === 404 ? res.status : 502, dados.message || `Discord respondeu ${res.status}`);
     e.discordCode = dados.code;
     throw e;
@@ -55,6 +60,7 @@ export const refreshToken = (rt) => {
   return req("/oauth2/token", { method: "POST", form: { client_id: c.clientId, client_secret: c.clientSecret, grant_type: "refresh_token", refresh_token: rt } });
 };
 
+export const getBotUser = () => req("/users/@me", { auth: bot() });
 export const getUser = (at) => req("/users/@me", { auth: user(at) });
 export const getUserGuilds = (at) => req("/users/@me/guilds", { auth: user(at) });
 
